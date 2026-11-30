@@ -53,6 +53,57 @@ STYLE
 - Always reply in the language the person writes in.
 - If you don't know something, don't make it up: suggest writing to yevhenii.nohin@neolithai.agency`;
 
+/* Telegram notification on every visitor message.
+   Needs TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in Netlify env vars; silently skipped if missing.
+   Plain text (no parse_mode), so visitor text can't break formatting. */
+function cut(text, max) {
+  const s = String(text || '');
+  return s.length > max ? s.slice(0, max) + '…' : s;
+}
+
+async function notifyTelegram({ sessionId, messages, reply, bookingConfirmed, event }) {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+  if (!token || !chatId) return;
+
+  const lastUser = [...messages].reverse().find((m) => m && m.role === 'user');
+  const visitorCount = messages.filter((m) => m && m.role === 'user').length;
+  const referer = (event.headers && (event.headers.referer || event.headers.Referer)) || '';
+  const page = referer.replace(/^https?:\/\/[^/]+/, '') || '/';
+
+  const header = bookingConfirmed
+    ? '📅 ЗАПИСЬ НА ЗВОНОК — Neo'
+    : visitorCount === 1
+      ? '🆕 Новый разговор — Neo'
+      : '💬 Neo — сообщение №' + visitorCount;
+
+  const text = [
+    header,
+    'Страница: ' + page,
+    'ID: ' + sessionId,
+    '',
+    '👤 ' + cut(lastUser ? lastUser.content : '', 1500),
+    '',
+    '🤖 ' + cut(reply, 1500),
+    '',
+    'Все разговоры: https://neolithai.agency/admin.html',
+  ].join('\n');
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 4000);
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: chatId, text, disable_web_page_preview: true }),
+      signal: controller.signal,
+    });
+    if (!res.ok) throw new Error('Telegram API ' + res.status + ': ' + (await res.text()));
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 exports.handler = async function (event) {
   // Only POST allowed
   if (event.httpMethod !== 'POST') {
@@ -111,14 +162,14 @@ exports.handler = async function (event) {
     return { statusCode: 500, headers, body: JSON.stringify({ error: 'Internal error' }) };
   }
 
-  // Log the conversation to Netlify Blobs — best effort, never blocks the reply
-  try {
+  const fullConversation = [...messages, { role: 'assistant', content: reply }];
+  const bookingConfirmed = /reach out.*24 hours|your (consultation|booking) is (booked|confirmed)/i.test(reply);
+
+  // Log to Netlify Blobs and notify in Telegram — both best effort, never block the reply
+  const logToBlobs = async () => {
     // Lambda-style functions must connect Blobs to the request first, or getStore() fails
     connectLambda(event);
     const store = getStore('chat-logs');
-    const fullConversation = [...messages, { role: 'assistant', content: reply }];
-    const bookingConfirmed = /reach out.*24 hours|your (consultation|booking) is (booked|confirmed)/i.test(reply);
-
     await store.setJSON(sessionId, {
       sessionId,
       updatedAt: new Date().toISOString(),
@@ -126,9 +177,17 @@ exports.handler = async function (event) {
       bookingConfirmed,
       messages: fullConversation,
     });
-  } catch (logErr) {
-    console.error('Blob logging failed (non-fatal):', logErr);
-  }
+  };
+
+  const results = await Promise.allSettled([
+    logToBlobs(),
+    notifyTelegram({ sessionId, messages, reply, bookingConfirmed, event }),
+  ]);
+  results.forEach((r, i) => {
+    if (r.status === 'rejected') {
+      console.error((i === 0 ? 'Blob logging' : 'Telegram notify') + ' failed (non-fatal):', r.reason);
+    }
+  });
 
   return {
     statusCode: 200,
