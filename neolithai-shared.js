@@ -160,7 +160,6 @@ function initContactForm() {
    AI CHAT WIDGET
 ══════════════════════════════════════════════ */
 var chatHistory = [];
-var chatState = 'idle';
 
 function toggleChat() {
   var panel = document.getElementById('aiChatPanel');
@@ -238,7 +237,15 @@ async function sendMessage(text) {
     chatHistory.push({ role: 'assistant', content: reply });
     persistChat();
     addMessage(reply, 'bot');
-    if (chatState === 'done' || reply.toLowerCase().indexOf('reach out within 24') !== -1) saveBooking();
+    // The server marks the booking confirmation; save it to Netlify Forms once per conversation
+    if (data.booking) {
+      var alreadySaved = false;
+      try { alreadySaved = sessionStorage.getItem('neo_booked') === '1'; } catch(e) {}
+      if (!alreadySaved) {
+        saveBooking();
+        try { sessionStorage.setItem('neo_booked', '1'); } catch(e) {}
+      }
+    }
   } catch(e) {
     removeTyping();
     addMessage((CHAT_TXT[currentLang()] || CHAT_TXT.en).error, 'bot');
@@ -265,6 +272,8 @@ function sendSuggestion(text) { sendMessage(text); }
 function initChat() {
   var messages = document.getElementById('aiChatMessages');
   if (!messages) return;
+  var chatInput = document.getElementById('aiChatInput');
+  if (chatInput) chatInput.setAttribute('maxlength', '2000');
   var lang = currentLang();
   // Restore prior conversation from this browser session
   var saved = null;
