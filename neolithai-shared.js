@@ -289,6 +289,24 @@ function initChat() {
   }
 }
 
+/* ── CALENDLY: report a booking made in the embedded widget ──
+   The widget posts 'calendly.event_scheduled' to the page; we pass the invitee link
+   to our function, which reads the details from Calendly and alerts Telegram + the sheet. */
+window.addEventListener('message', function(e) {
+  if (e.origin !== 'https://calendly.com' || !e.data || e.data.event !== 'calendly.event_scheduled') return;
+  var invitee = e.data.payload && e.data.payload.invitee && e.data.payload.invitee.uri;
+  if (!invitee) return;
+  try {
+    if (sessionStorage.getItem('calendly_reported') === invitee) return;
+    sessionStorage.setItem('calendly_reported', invitee);
+  } catch (err) {}
+  fetch('/.netlify/functions/calendly-booked', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ inviteeUri: invitee, page: location.pathname })
+  }).catch(function() {});
+});
+
 /* ── BLOG TOGGLE (legacy) ── */
 function toggleBlog(id, btn) {
   var body = document.getElementById(id);
