@@ -63,7 +63,7 @@ This is the source code for the **NeolithAI Agency website** — a fully static,
 
 **How we start**
 - **Supplier invoice check — free pilot** · 3 places · one month of supplier invoices checked against your price list, results within 5 working days
-- **Process diagnostics** — €200 · 2–4 hour review of one process, process map + automation candidates
+- **Process diagnostics** — free · 2–4 hour review of one process, process map + automation candidates
 - **Implementation** — from €400 · priced per scope after the diagnostics
 
 🎯 **Free 30-min consultation** — [book on the website](https://neolithai.agency/contact.html#book)
