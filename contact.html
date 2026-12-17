@@ -26,11 +26,11 @@
 <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css"/>
 <style>
 /* CONTACT PAGE */
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4rem;align-items:start;}
 
 /* CALENDLY */
 .calendly-wrap{margin-bottom:2rem;}
-.calendly-inline-widget{min-width:320px;height:680px;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);background:var(--surface);}
+.calendly-inline-widget{min-width:0;height:680px;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);background:var(--surface);}
 .book-divider{display:flex;align-items:center;gap:14px;margin:2.25rem 0;color:var(--text3);font-size:13px;font-family:var(--mono);letter-spacing:1px;text-transform:uppercase;}
 .book-divider::before,.book-divider::after{content:'';flex:1;height:1px;background:var(--border);}
 
@@ -59,7 +59,7 @@
   width:44px;height:44px;border-radius:10px;flex-shrink:0;
   display:flex;align-items:center;justify-content:center;font-size:20px;
 }
-.contact-channel-info{}
+.contact-channel-info{min-width:0;overflow-wrap:anywhere;}
 .contact-channel-label{font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text2);margin-bottom:2px;}
 .contact-channel-value{font-size:14px;font-weight:600;color:var(--text);}
 
@@ -67,11 +67,12 @@
 .contact-form-block{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2.5rem;}
 .contact-form-title{font-size:1.25rem;font-weight:700;color:var(--text);margin-bottom:.5rem;}
 .contact-form-sub{font-size:14px;color:var(--text2);margin-bottom:2rem;}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;}
 .form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:1rem;}
 .form-label{font-size:13px;font-weight:600;color:var(--text2);}
-.form-label span{color:#e53e3e;margin-left:2px;}
+.form-label span:not(.active){color:#e53e3e;margin-left:2px;}
 .form-input,.form-select,.form-textarea{
+  width:100%;min-width:0;
   background:var(--bg);border:1.5px solid var(--border);
   border-radius:8px;padding:12px 14px;color:var(--text);
   font-size:15px;font-family:inherit;outline:none;
@@ -108,8 +109,8 @@
 .location-desc{font-size:13px;color:var(--text2);line-height:1.6;}
 
 @media(max-width:900px){
-  .contact-grid{grid-template-columns:1fr;}
-  .form-row{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:minmax(0,1fr);}
+  .form-row{grid-template-columns:minmax(0,1fr);}
 }
 </style>
 </head>

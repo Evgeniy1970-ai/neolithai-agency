@@ -18,14 +18,14 @@ We build AI agents that handle the repetitive work — so you can focus on growi
 
 ## What's in this repo
 
-This is the source code for the **NeolithAI Agency website** — a fully static, multi-page, English-only site with no frameworks or build tools required.
+This is the source code for the **NeolithAI Agency website** — a fully static, multi-page site in English, with one landing page in Polish, with no frameworks or build tools required.
 
 ### Tech stack
 - Pure HTML5 + CSS3 + Vanilla JS
 - Shared CSS/JS across all pages (`neolithai-shared.css`, `neolithai-shared.js`)
 - Netlify Forms for contact & newsletter
 - Canvas API for the animated hero visualization
-- Neo — AI chat assistant (Netlify Function calling the OpenAI API, GPT-4o)
+- Neo — AI chat assistant (Netlify Function calling the OpenAI API)
 - SEO: `robots.txt`, `sitemap.xml`, canonical + Open Graph tags, JSON-LD structured data
 - Deployed on Netlify with auto-deploy from this repo
 
@@ -36,6 +36,8 @@ This is the source code for the **NeolithAI Agency website** — a fully static,
 | `services.html` | Services & Pricing — free invoice-check pilot, process diagnostics, implementation, FAQ |
 | `cases.html` | Case Studies — 7 AI systems, two of them measured against planted problems |
 | `restaurants.html` | Landing page — AI automation for restaurants |
+| `pl/restauracje.html` | Landing page in Polish — AI automation for restaurants and cafes |
+| `404.html` | Page shown for a wrong address |
 | `bfs.html` | Landing page — AI support agents for small business (BFS) |
 | `guide-7-processes.html` | Guide — what to automate first: a 7-process checklist |
 | `about.html` | About — founder story, career timeline, values, tech stack |

@@ -58,7 +58,7 @@
   padding-bottom:2.5rem;position:relative;
 }
 .timeline-item::before{
-  content:'';position:absolute;left:48px;top:28px;bottom:0;
+  content:'';position:absolute;left:111px;top:28px;bottom:-8px;
   width:2px;background:var(--border);
 }
 .timeline-item:last-child::before{display:none;}
@@ -67,7 +67,7 @@
   padding-top:6px;text-align:right;flex-shrink:0;
 }
 .timeline-dot{
-  position:absolute;left:42px;top:8px;
+  position:absolute;left:-19px;top:8px;
   width:14px;height:14px;border-radius:50%;
   background:var(--accent);border:3px solid var(--surface);
   box-shadow:0 0 0 2px var(--accent);
@@ -110,8 +110,8 @@
   .values-grid{grid-template-columns:1fr;}
   .stack-grid{grid-template-columns:repeat(2,1fr);}
   .timeline-item{grid-template-columns:70px 1fr;gap:1rem;}
-  .timeline-item::before{left:34px;}
-  .timeline-dot{left:28px;}
+  .timeline-item::before{left:77px;}
+  .timeline-dot{left:-15px;}
 }
 </style>
 </head>
@@ -213,34 +213,34 @@
           </div>
 
           <div class="timeline-item reveal">
-            <div class="timeline-year">2024</div>
-            <div style="position:relative;">
-              <div class="timeline-dot" style="background:var(--accent2);box-shadow:0 0 0 2px var(--accent2);"></div>
-              <div class="timeline-content">
-                <div class="timeline-title"><i data-lucide="zap" class="ic-sm" style="color:var(--accent2);margin-right:7px;vertical-align:-3px;"></i><span class="active">The pivot — AI Automation Engineer</span></div>
-                <div class="timeline-desc"><span class="active">Retrained intensively in n8n, OpenAI API, and workflow automation. Built first systems: AI Content Master and AI Lead Generation Agent. Published on GitHub and n8n Creator Hub. The analytical mindset from archaeology proved to be a perfect fit for designing automation architectures.</span></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="timeline-item reveal">
             <div class="timeline-year">2025</div>
             <div style="position:relative;">
               <div class="timeline-dot" style="background:var(--accent2);box-shadow:0 0 0 2px var(--accent2);"></div>
               <div class="timeline-content">
-                <div class="timeline-title"><i data-lucide="rocket" class="ic-sm" style="color:var(--accent2);margin-right:7px;vertical-align:-3px;"></i><span class="active">Portfolio expansion — five systems</span></div>
-                <div class="timeline-desc"><span class="active">Built Restaurant AI Suite (7 agents), CV Parsing & Structuring (3 workflows), and BFS Suite (multi-agent RAG platform). Achieved n8n Verified Creator status with 5 published templates. Launched on Upwork, LinkedIn, and Skool communities.</span></div>
+                <div class="timeline-title"><i data-lucide="zap" class="ic-sm" style="color:var(--accent2);margin-right:7px;vertical-align:-3px;"></i><span class="active">The pivot — AI Automation Engineer</span></div>
+                <div class="timeline-desc"><span class="active">Retrained in n8n, the OpenAI API and workflow automation, and built the first system, AI Content Master, in December. The analytical habits of archaeology turned out to fit automation design well.</span></div>
               </div>
             </div>
           </div>
 
           <div class="timeline-item reveal">
-            <div class="timeline-year">2026</div>
+            <div class="timeline-year">Spring<br>2026</div>
+            <div style="position:relative;">
+              <div class="timeline-dot" style="background:var(--accent2);box-shadow:0 0 0 2px var(--accent2);"></div>
+              <div class="timeline-content">
+                <div class="timeline-title"><i data-lucide="rocket" class="ic-sm" style="color:var(--accent2);margin-right:7px;vertical-align:-3px;"></i><span class="active">Portfolio expansion</span></div>
+                <div class="timeline-desc"><span class="active">Built AI Lead Generation Agent, CV Parsing &amp; Structuring, Restaurant AI Suite and BFS Suite. Published five workflow templates and became an n8n Verified Creator.</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-year">Since<br>June 2026</div>
             <div style="position:relative;">
               <div class="timeline-dot" style="background:#f59e0b;box-shadow:0 0 0 2px #f59e0b;"></div>
               <div class="timeline-content">
-                <div class="timeline-title"><i data-lucide="building-2" class="ic-sm" style="color:var(--signal);margin-right:7px;vertical-align:-3px;"></i><span class="active">NeolithAI Agency — boutique AI automation for EU & UK</span></div>
-                <div class="timeline-desc"><span class="active">Launched NeolithAI Agency — a boutique AI automation agency serving small businesses across Europe and the UK. Built and measured two systems against problems planted in advance: Kestrel Invoice Bench (94 of 98) and Osprey Document Bench (219 of 220). Transparent pricing and a perspective shaped by 23 years of complex analytical work.</span></div>
+                <div class="timeline-title"><i data-lucide="building-2" class="ic-sm" style="color:var(--signal);margin-right:7px;vertical-align:-3px;"></i><span class="active">NeolithAI Agency — boutique AI automation for EU &amp; UK</span></div>
+                <div class="timeline-desc"><span class="active">Launched NeolithAI Agency, a boutique AI automation agency for small businesses across Europe and the UK. Built and measured two systems against problems planted in advance: Kestrel Invoice Bench (94 of 98) and Osprey Document Bench (219 of 220), and extended Restaurant AI Suite to seven agents.</span></div>
               </div>
             </div>
           </div>
@@ -299,11 +299,11 @@
     <div class="stack-grid">
       <div class="stack-item reveal reveal-delay-1"><div class="stack-item-icon" style="color:var(--accent);"><i data-lucide="workflow" class="ic"></i></div><div class="stack-item-name">n8n</div><div class="stack-item-role"><span class="active">Orchestration</span></div></div>
       <div class="stack-item reveal reveal-delay-2"><div class="stack-item-icon" style="color:var(--accent);"><i data-lucide="sparkles" class="ic"></i></div><div class="stack-item-name">Claude API</div><div class="stack-item-role"><span class="active">AI reasoning</span></div></div>
-      <div class="stack-item reveal reveal-delay-3"><div class="stack-item-icon" style="color:var(--accent);"><i data-lucide="bot" class="ic"></i></div><div class="stack-item-name">GPT-4o</div><div class="stack-item-role"><span class="active">AI generation</span></div></div>
+      <div class="stack-item reveal reveal-delay-3"><div class="stack-item-icon" style="color:var(--accent);"><i data-lucide="bot" class="ic"></i></div><div class="stack-item-name">OpenAI API</div><div class="stack-item-role"><span class="active">Reading &amp; writing</span></div></div>
       <div class="stack-item reveal reveal-delay-4"><div class="stack-item-icon" style="color:var(--accent);"><i data-lucide="database" class="ic"></i></div><div class="stack-item-name">Supabase</div><div class="stack-item-role"><span class="active">Database + pgvector</span></div></div>
       <div class="stack-item reveal reveal-delay-1"><div class="stack-item-icon" style="color:var(--accent);"><i data-lucide="send" class="ic"></i></div><div class="stack-item-name">Telegram API</div><div class="stack-item-role"><span class="active">Notifications & bots</span></div></div>
       <div class="stack-item reveal reveal-delay-2"><div class="stack-item-icon" style="color:var(--accent);"><i data-lucide="cloud" class="ic"></i></div><div class="stack-item-name">Netlify</div><div class="stack-item-role"><span class="active">Deployment & forms</span></div></div>
-      <div class="stack-item reveal reveal-delay-3"><div class="stack-item-icon" style="color:var(--accent);"><i data-lucide="image" class="ic"></i></div><div class="stack-item-name">DALL-E 3</div><div class="stack-item-role"><span class="active">Image generation</span></div></div>
+      <div class="stack-item reveal reveal-delay-3"><div class="stack-item-icon" style="color:var(--accent);"><i data-lucide="image" class="ic"></i></div><div class="stack-item-name">GPT Image</div><div class="stack-item-role"><span class="active">Image generation</span></div></div>
       <div class="stack-item reveal reveal-delay-4"><div class="stack-item-icon" style="color:var(--accent);"><i data-lucide="table" class="ic"></i></div><div class="stack-item-name">Google Sheets</div><div class="stack-item-role"><span class="active">CRM & reporting</span></div></div>
     </div>
   </div>

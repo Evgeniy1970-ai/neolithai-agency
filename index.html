@@ -97,6 +97,9 @@
   display:grid;grid-template-columns:1fr 480px;gap:4rem;align-items:center;
 }
 .hero-content{position:relative;z-index:2;}
+.hero-pl{display:flex;width:fit-content;max-width:100%;align-items:center;gap:9px;margin:0 0 1.5rem;padding:9px 15px;border-radius:12px;background:var(--accent2-soft);color:var(--accent2);font-size:14px;font-weight:600;line-height:1.4;text-decoration:none;transition:transform .2s;}
+.hero-pl:hover{transform:translateX(3px);}
+.hero-pl svg{flex-shrink:0;}
 .hero-title{margin-bottom:1.25rem;}
 .hero-sub{font-size:1.12rem;max-width:520px;margin-bottom:1.25rem;color:var(--text2);}
 .hero-philosophy{
@@ -263,6 +266,9 @@
   .cases-preview-grid > .case-preview-card:last-child:nth-child(odd){grid-column:auto;width:auto;}
   .hero-stats{gap:1.5rem;}
 }
+.offer-item{text-decoration:none;}
+.offer-title{font-family:var(--display);font-size:1.12rem;font-weight:700;color:#fff;line-height:1.35;transition:color .2s;}
+.offer-item:hover .offer-title{color:#5fe0bb;}
 </style>
 </head>
 <body>
@@ -322,6 +328,7 @@
         <span class="active">Open for new projects · EU &amp; UK</span>
 
       </div>
+      <a href="/pl/restauracje" hreflang="pl" lang="pl" class="hero-pl"><strong>PL</strong> Masz restaurację lub kawiarnię? Zobacz stronę po polsku <i data-lucide="arrow-right" class="ic-sm"></i></a>
       <h1 class="hero-title">
         <span class="active">We automate what's<br><span class="accent">slowing you down.</span></span>
 
@@ -380,7 +387,7 @@
     <div class="trust-items">
       <span class="trust-item"><i data-lucide="workflow" class="ic-sm"></i>n8n</span>
       <span class="trust-item"><i data-lucide="sparkles" class="ic-sm"></i>Claude</span>
-      <span class="trust-item"><i data-lucide="bot" class="ic-sm"></i>GPT-4o</span>
+      <span class="trust-item"><i data-lucide="bot" class="ic-sm"></i>OpenAI</span>
       <span class="trust-item"><i data-lucide="database" class="ic-sm"></i>Supabase</span>
       <span class="trust-item"><i data-lucide="cloud" class="ic-sm"></i>Netlify</span>
     </div>
@@ -388,30 +395,24 @@
   </div>
 </div>
 
-<!-- PHILOSOPHY STRIP -->
+<!-- OFFERS STRIP -->
 <div class="philosophy-strip">
   <div class="philosophy-grid">
-    <div class="phil-item reveal">
+    <a class="phil-item offer-item reveal" href="services.html#pricing">
       <span class="phil-num">01</span>
-      <span class="phil-text">
-        <span class="active">We build AI agents that handle the repetitive work — so you can focus on growing your business.</span>
-
-      </span>
-    </div>
-    <div class="phil-item reveal reveal-delay-1">
+      <span class="offer-title">Supplier invoice check: free pilot, 3 places →</span>
+      <span class="phil-text">Send one month of supplier invoices and your price list. Within 5 working days you get a list of every discrepancy found.</span>
+    </a>
+    <a class="phil-item offer-item reveal reveal-delay-1" href="services.html#pricing">
       <span class="phil-num">02</span>
-      <span class="phil-text">
-        <span class="active">We don't automate for the sake of automation. We automate what's slowing you down.</span>
-
-      </span>
-    </div>
-    <div class="phil-item reveal reveal-delay-2">
+      <span class="offer-title">Process diagnostics: free →</span>
+      <span class="phil-text">We spend 2–4 hours on one process with you. You get a process map and three automation candidates.</span>
+    </a>
+    <a class="phil-item offer-item reveal reveal-delay-2" href="services.html#pricing">
       <span class="phil-num">03</span>
-      <span class="phil-text">
-        <span class="active">Custom AI automation for small businesses — from customer service to internal operations.</span>
-
-      </span>
-    </div>
+      <span class="offer-title">Implementation: from €400 →</span>
+      <span class="phil-text">You know the exact price before anything starts.</span>
+    </a>
   </div>
 </div>
 
@@ -490,7 +491,7 @@
         <div class="roi-input-group">
           <div class="roi-input-head">
             <span class="roi-input-label">
-              <span class="active">Hours/week on repetitive tasks</span>
+              <span class="active">Hours per week per person on repetitive tasks</span>
 
             </span>
             <span class="roi-input-val"><span id="roiHoursV">10</span> <span class="active">h</span></span>
@@ -542,7 +543,7 @@
             <span class="active">Estimated savings / year</span>
 
           </div>
-          <div class="roi-result-big"><span class="cur">€</span><span id="roiYear">11,232</span></div>
+          <div class="roi-result-big"><span class="cur">€</span><span id="roiYear">18,706</span></div>
         </div>
         <div class="roi-result-row">
           <div class="roi-result-sub">
@@ -557,13 +558,13 @@
               <span class="active">Saved / month</span>
 
             </div>
-            <div class="roi-result-num">€<span id="roiMonth">936</span></div>
+            <div class="roi-result-num">€<span id="roiMonth">1,559</span></div>
           </div>
         </div>
         <div class="roi-payback">
-          <span class="active">A typical automation project would pay for itself in </span>
+          <span class="active">At a project cost of €2,000, it would pay for itself in </span>
 
-          <strong><span id="roiPayback">2.1</span> <span class="active">months</span></strong>.
+          <strong><span id="roiPayback">1.3</span> <span class="active">months</span></strong>.
         </div>
         <div class="roi-cta">
           <a href="contact.html#book" class="btn-teal" style="width:100%;justify-content:center;">
@@ -639,7 +640,7 @@
           <span class="case-num">219/220</span>
           <div class="case-desc-short"><span class="active">planted problems found · two batches of 393 files, a known answer</span></div>
           <div class="case-stack"><span class="stack-tag">Python</span><span class="stack-tag">PostgreSQL</span><span class="stack-tag">OpenAI API</span><span class="stack-tag">n8n</span></div>
-          <a href="cases.html" class="case-view-link"><span class="active">View details</span><i data-lucide="arrow-right"></i></a>
+          <a href="cases.html#osprey" class="case-view-link"><span class="active">View details</span><i data-lucide="arrow-right"></i></a>
         </div>
       </div>
       <div class="case-preview-card reveal reveal-delay-2">
@@ -651,7 +652,7 @@
           <span class="case-num">94/98</span>
           <div class="case-desc-short"><span class="active">planted errors found · 260 invoices, 98 errors, a known answer</span></div>
           <div class="case-stack"><span class="stack-tag">Python</span><span class="stack-tag">PostgreSQL</span><span class="stack-tag">OpenAI API</span><span class="stack-tag">n8n</span></div>
-          <a href="cases.html" class="case-view-link"><span class="active">View details</span><i data-lucide="arrow-right"></i></a>
+          <a href="cases.html#kestrel" class="case-view-link"><span class="active">View details</span><i data-lucide="arrow-right"></i></a>
         </div>
       </div>
       <div class="case-preview-card reveal reveal-delay-3">
@@ -663,7 +664,7 @@
           <span class="case-num">9×</span>
           <div class="case-desc-short"><span class="active">Content units per prompt · 3 languages × 3 formats + AI image</span></div>
           <div class="case-stack"><span class="stack-tag">n8n</span><span class="stack-tag">GPT-4o</span><span class="stack-tag">DALL-E 3</span><span class="stack-tag">Telegram</span></div>
-          <a href="cases.html" class="case-view-link"><span class="active">View details</span><i data-lucide="arrow-right"></i></a>
+          <a href="cases.html#content-master" class="case-view-link"><span class="active">View details</span><i data-lucide="arrow-right"></i></a>
         </div>
       </div>
       <div class="case-preview-card reveal reveal-delay-1">
@@ -675,7 +676,7 @@
           <span class="case-num">ATS</span>
           <div class="case-desc-short"><span class="active">Extracts structured data from resumes into your ATS — no scoring, no ranking</span></div>
           <div class="case-stack"><span class="stack-tag">n8n</span><span class="stack-tag">GPT-4o</span><span class="stack-tag">Google Sheets</span><span class="stack-tag">Telegram</span></div>
-          <a href="cases.html" class="case-view-link"><span class="active">View details</span><i data-lucide="arrow-right"></i></a>
+          <a href="cases.html#cv-parsing" class="case-view-link"><span class="active">View details</span><i data-lucide="arrow-right"></i></a>
         </div>
       </div>
       <div class="case-preview-card reveal reveal-delay-2">
@@ -699,7 +700,7 @@
           <span class="case-num">7</span>
           <div class="case-desc-short"><span class="active">blocks · Google Maps → AI scoring → cold email + follow-up</span></div>
           <div class="case-stack"><span class="stack-tag">n8n</span><span class="stack-tag">GPT-4o</span><span class="stack-tag">Google Maps API</span><span class="stack-tag">Gmail</span></div>
-          <a href="cases.html" class="case-view-link"><span class="active">View details</span><i data-lucide="arrow-right"></i></a>
+          <a href="cases.html#lead-generation" class="case-view-link"><span class="active">View details</span><i data-lucide="arrow-right"></i></a>
         </div>
       </div>
       <div class="case-preview-card reveal reveal-delay-1">
@@ -711,7 +712,7 @@
           <span class="case-num">7</span>
           <div class="case-desc-short"><span class="active">AI agents · bookings, reviews, stock, menu, photos, daily report, calls. They prepare, the owner decides</span></div>
           <div class="case-stack"><span class="stack-tag">n8n</span><span class="stack-tag">OpenAI</span><span class="stack-tag">Supabase</span><span class="stack-tag">Telegram</span></div>
-          <a href="cases.html" class="case-view-link"><span class="active">View details</span><i data-lucide="arrow-right"></i></a>
+          <a href="cases.html#restaurant-suite" class="case-view-link"><span class="active">View details</span><i data-lucide="arrow-right"></i></a>
         </div>
       </div>
     </div>
@@ -735,7 +736,7 @@
 
         </h2>
         <p style="margin-bottom:1rem;">
-          <span class="active">NeolithAI is led by Yevhenii Nohin — PhD archaeologist turned AI Automation Engineer. 23 years of excavating, classifying, and analysing complex data trained a mind that finds patterns where others see noise.</span>
+          <span class="active">NeolithAI is led by Yevhenii Nohin — PhD archaeologist turned AI Automation Engineer. 18 years of excavating, classifying, and analysing complex data trained a mind that finds patterns where others see noise.</span>
 
         </p>
         <p style="margin-bottom:2rem;">
@@ -757,7 +758,7 @@
           <div class="about-tags-wrap">
             <span class="about-tag">n8n</span>
             <span class="about-tag">Claude API</span>
-            <span class="about-tag">GPT-4o</span>
+            <span class="about-tag">OpenAI API</span>
             <span class="about-tag">Supabase</span>
             <span class="about-tag">pgvector</span>
             <span class="about-tag">Telegram API</span>
@@ -901,11 +902,11 @@
 
         </h2>
         <p style="margin-bottom:1.5rem;max-width:480px;">
-          <span class="active">Get our practical 7-process checklist. For each one: the signs it's time, what an AI agent does, and how much time you get back. Opens right away.</span>
+          <span class="active">Get our practical 7-process checklist. For each one: the signs it's time, and what an AI agent does. Opens right away.</span>
 
         </p>
         <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:1.75rem;">
-          <li style="display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--text2);"><i data-lucide="check" style="width:17px;height:17px;color:var(--accent2);"></i><span class="active">7 processes ranked by impact</span></li>
+          <li style="display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--text2);"><i data-lucide="check" style="width:17px;height:17px;color:var(--accent2);"></i><span class="active">7 processes worth automating first</span></li>
           <li style="display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--text2);"><i data-lucide="check" style="width:17px;height:17px;color:var(--accent2);"></i><span class="active">Self-diagnose with simple checklists</span></li>
           <li style="display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--text2);"><i data-lucide="check" style="width:17px;height:17px;color:var(--accent2);"></i><span class="active">8-minute read · no fluff</span></li>
         </ul>
