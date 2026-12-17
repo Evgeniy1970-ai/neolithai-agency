@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════
    NeolithAI Agency — Netlify Function: /api/chat
-   Proxy to OpenAI GPT-4o — keeps API key server-side
+   Proxy to OpenAI — keeps API key server-side
    Logs conversations to Netlify Blobs for review
 ══════════════════════════════════════════════ */
 
@@ -18,6 +18,7 @@ What the system does:
 - It catches duplicates that come back under a new invoice number: same supplier, date and total, different number. That is treated as a suspicion, not proof, and both documents are shown side by side to a person.
 - It never edits a supplier's invoice. It shows the discrepancy, and the person decides whether to ask the supplier for a corrected invoice.
 - Each month it builds a summary by supplier: what arrived, when, for how much, and what is wrong with it. The summary states facts with dates and never accuses anyone.
+- It reads PDFs and scans today. A version that takes invoices from the Polish KSeF system as XML is in preparation. Say so plainly if someone mentions KSeF or XML, and never say it already works.
 
 How it was tested: on a synthetic set of 260 documents from 12 suppliers covering one month, with 98 errors planted in advance. The system found and correctly named 94 of them. Say clearly that the invoices are synthetic: only with a planted set is the right answer known in advance. Nobody can say beforehand how much it will find on real invoices; that is what a pilot shows.
 
@@ -198,6 +199,45 @@ async function notifyTelegram({ sessionId, messages, reply, bookingConfirmed, ev
   }
 }
 
+/* Models: the first one answers. If it fails, times out or returns nothing, the second one is tried.
+   gpt-4o is switched off by OpenAI on 14 January 2027; after that date replace the backup. */
+const MODELS = [
+  // Reasoning tokens count towards the limit, so it is higher than the length of a reply
+  { body: { model: 'gpt-5.6-luna', reasoning_effort: 'low', max_completion_tokens: 3000 }, timeoutMs: 20000 },
+  { body: { model: 'gpt-4o', max_tokens: 600 }, timeoutMs: 20000 },
+];
+
+async function askOpenAI(messages) {
+  let lastError;
+  for (const { body, timeoutMs } of MODELS) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const response = await fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${process.env.OPENAI_API_KEY}`,
+        },
+        body: JSON.stringify({ ...body, messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...messages] }),
+        signal: controller.signal,
+      });
+      if (!response.ok) throw new Error('OpenAI API ' + response.status + ': ' + (await response.text()).slice(0, 300));
+      const data = await response.json();
+      const text = data.choices && data.choices[0] ? data.choices[0].message.content || '' : '';
+      if (!text.trim()) throw new Error('empty reply');
+      console.log('chat: answered by ' + body.model);
+      return text;
+    } catch (e) {
+      lastError = e;
+      console.error('chat: ' + body.model + ' failed:', e);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  throw lastError;
+}
+
 exports.handler = async function (event) {
   // Only POST allowed
   if (event.httpMethod !== 'POST') {
@@ -241,30 +281,7 @@ exports.handler = async function (event) {
   let reply;
   let bookingTagged = false;
   try {
-    const response = await fetch('https://api.openai.com/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${process.env.OPENAI_API_KEY}`,
-      },
-      body: JSON.stringify({
-        model: 'gpt-4o',
-        max_tokens: 600,
-        messages: [
-          { role: 'system', content: SYSTEM_PROMPT },
-          ...messages,
-        ],
-      }),
-    });
-
-    if (!response.ok) {
-      const err = await response.text();
-      console.error('OpenAI API error:', err);
-      return { statusCode: 502, headers, body: JSON.stringify({ error: 'Upstream API error' }) };
-    }
-
-    const data = await response.json();
-    reply = data.choices && data.choices[0] ? data.choices[0].message.content || '' : '';
+    reply = await askOpenAI(messages);
     bookingTagged = /\[\[BOOKED\]\]/.test(reply);
     reply = reply.replace(BOOKING_TAG, ' ').trim();
   } catch (e) {

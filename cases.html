@@ -156,6 +156,7 @@
   .case-full-body{padding:1.5rem;}
   .case-full-sidebar{padding:1.5rem;}
 }
+.case-full-card{scroll-margin-top:90px;}
 </style>
 </head>
 <body>
@@ -214,7 +215,7 @@
 
     </span>
     <h1 class="reveal">
-      <span class="active">7 AI Systems.<br><span class="accent">Real Results.</span></span>
+      <span class="active">7 AI Systems.<br><span class="accent">Two Measured.</span></span>
 
     </h1>
     <p class="reveal">
@@ -252,10 +253,10 @@
     <div class="cases-full-grid">
 
       <!-- 1. OSPREY DOCUMENT BENCH -->
-      <div class="case-full-card reveal" data-category="compliance">
+      <div class="case-full-card reveal" id="osprey" data-category="compliance">
         <div class="case-shot">
           <div class="case-shot-bar"><span class="case-shot-dot" style="background:#ff5f57"></span><span class="case-shot-dot" style="background:#febc2e"></span><span class="case-shot-dot" style="background:#28c840"></span><span class="case-shot-caption"><i data-lucide="folder-search"></i><span class="active">Review screen · the page the model read, beside its findings</span></span></div>
-          <img class="case-shot-img" src="images/case-osprey.jpg" alt="Osprey Document Bench review screen — a care qualification certificate awarded to another person, found in a caregiver's folder, beside the findings" loading="lazy"/>
+          <img class="case-shot-img" src="images/case-osprey.jpg" width="1892" height="883" alt="Osprey Document Bench review screen — a care qualification certificate awarded to another person, found in a caregiver's folder, beside the findings" loading="lazy"/>
         </div>
         <div class="case-full-inner">
           <div class="case-full-sidebar">
@@ -310,10 +311,10 @@
       </div>
 
       <!-- 2. KESTREL INVOICE BENCH -->
-      <div class="case-full-card reveal" data-category="finance">
+      <div class="case-full-card reveal" id="kestrel" data-category="finance">
         <div class="case-shot">
           <div class="case-shot-bar"><span class="case-shot-dot" style="background:#ff5f57"></span><span class="case-shot-dot" style="background:#febc2e"></span><span class="case-shot-dot" style="background:#28c840"></span><span class="case-shot-caption"><i data-lucide="file-search"></i><span class="active">Review screen · measured against a known answer</span></span></div>
-          <img class="case-shot-img" src="images/case-kestrel.jpg" alt="Kestrel Invoice Bench review screen — the supplier invoice on the left, the system's finding and its reasoning on the right" loading="lazy"/>
+          <img class="case-shot-img" src="images/case-kestrel.jpg" width="1909" height="868" alt="Kestrel Invoice Bench review screen — the supplier invoice on the left, the system's finding and its reasoning on the right" loading="lazy"/>
         </div>
         <div class="case-full-inner">
           <div class="case-full-sidebar">
@@ -367,10 +368,10 @@
       </div>
 
       <!-- 3. AI CONTENT MASTER -->
-      <div class="case-full-card reveal" data-category="content">
+      <div class="case-full-card reveal" id="content-master" data-category="content">
         <div class="case-shot">
           <div class="case-shot-bar"><span class="case-shot-dot" style="background:#ff5f57"></span><span class="case-shot-dot" style="background:#febc2e"></span><span class="case-shot-dot" style="background:#28c840"></span><span class="case-shot-caption"><i data-lucide="workflow"></i>n8n workflow · working system</span></div>
-          <img class="case-shot-img" src="images/case-content-master.jpg" alt="AI Content Master n8n workflow — Telegram trigger, AI Agent, multilingual output and DALL-E image generation" loading="lazy"/>
+          <img class="case-shot-img" src="images/case-content-master.jpg" width="1807" height="757" alt="AI Content Master n8n workflow — Telegram trigger, AI Agent, multilingual output and DALL-E image generation" loading="lazy"/>
         </div>
         <div class="case-full-inner">
           <div class="case-full-sidebar">
@@ -418,10 +419,10 @@
       </div>
 
       <!-- 4. RESTAURANT AI SUITE -->
-      <div class="case-full-card reveal" data-category="restaurant">
+      <div class="case-full-card reveal" id="restaurant-suite" data-category="restaurant">
         <div class="case-shot">
           <div class="case-shot-bar"><span class="case-shot-dot" style="background:#ff5f57"></span><span class="case-shot-dot" style="background:#febc2e"></span><span class="case-shot-dot" style="background:#28c840"></span><span class="case-shot-caption"><i data-lucide="layout-dashboard"></i>Owner dashboard · demo restaurant, invented data</span></div>
-          <img class="case-shot-img" src="images/case-restaurant.jpg" alt="Restaurant AI Suite owner dashboard, Today screen — tonight's bookings, the busiest day, reviews, products to order and what needs attention, shown with invented data" loading="lazy"/>
+          <img class="case-shot-img" src="images/case-restaurant.jpg" width="1920" height="827" alt="Restaurant AI Suite owner dashboard, Today screen — tonight's bookings, the busiest day, reviews, products to order and what needs attention, shown with invented data" loading="lazy"/>
         </div>
         <div class="case-full-inner">
           <div class="case-full-sidebar">
@@ -473,10 +474,10 @@
       </div>
 
       <!-- 5. CV PARSING & STRUCTURING -->
-      <div class="case-full-card reveal" data-category="hr">
+      <div class="case-full-card reveal" id="cv-parsing" data-category="hr">
         <div class="case-shot">
           <div class="case-shot-bar"><span class="case-shot-dot" style="background:#ff5f57"></span><span class="case-shot-dot" style="background:#febc2e"></span><span class="case-shot-dot" style="background:#28c840"></span><span class="case-shot-caption"><i data-lucide="workflow"></i>n8n workflow · 3-stage screening pipeline</span></div>
-          <img class="case-shot-img" src="images/case-cv-screening.jpg" alt="CV Parsing & Structuring n8n workflow — intake, field extraction and ATS handoff pipeline" loading="lazy"/>
+          <img class="case-shot-img" src="images/case-cv-screening.jpg" width="1682" height="349" alt="CV Parsing & Structuring n8n workflow — intake, field extraction and ATS handoff pipeline" loading="lazy"/>
         </div>
         <div class="case-full-inner">
           <div class="case-full-sidebar">
@@ -530,7 +531,7 @@
       <div class="case-full-card reveal" data-category="support">
         <div class="case-shot">
           <div class="case-shot-bar"><span class="case-shot-dot" style="background:#ff5f57"></span><span class="case-shot-dot" style="background:#febc2e"></span><span class="case-shot-dot" style="background:#28c840"></span><span class="case-shot-caption"><i data-lucide="layout-dashboard"></i>BFS Suite dashboard · live (n8n connected)</span></div>
-          <img class="case-shot-img" src="images/case-bfs.jpg" alt="BFS Suite dashboard — multi-agent chat with Legal, HR and Support, analytics and knowledge-gap detection" loading="lazy"/>
+          <img class="case-shot-img" src="images/case-bfs.jpg" width="1907" height="869" alt="BFS Suite dashboard — multi-agent chat with Legal, HR and Support, analytics and knowledge-gap detection" loading="lazy"/>
         </div>
         <div class="case-full-inner">
           <div class="case-full-sidebar">
@@ -584,10 +585,10 @@
       </div>
 
       <!-- 7. AI LEAD GEN -->
-      <div class="case-full-card reveal" data-category="leadgen">
+      <div class="case-full-card reveal" id="lead-generation" data-category="leadgen">
         <div class="case-shot">
           <div class="case-shot-bar"><span class="case-shot-dot" style="background:#ff5f57"></span><span class="case-shot-dot" style="background:#febc2e"></span><span class="case-shot-dot" style="background:#28c840"></span><span class="case-shot-caption"><i data-lucide="workflow"></i>n8n workflow · 7-block pipeline</span></div>
-          <img class="case-shot-img" src="images/case-lead-gen.jpg" alt="AI Lead Generation n8n workflow — discovery, enrichment, AI scoring, cold email and follow-up blocks" loading="lazy"/>
+          <img class="case-shot-img" src="images/case-lead-gen.jpg" width="1872" height="478" alt="AI Lead Generation n8n workflow — discovery, enrichment, AI scoring, cold email and follow-up blocks" loading="lazy"/>
         </div>
         <div class="case-full-inner">
           <div class="case-full-sidebar">

@@ -56,6 +56,40 @@ function injectChrome() {
   }
 }
 
+/* ── RESTAURANTS: entry points on every English page ──
+   Menu item "Restaurants" and a visible link to the Polish page. */
+function injectRestaurantLinks() {
+  if (currentLang() === 'pl') return;
+  var path = window.location.pathname.replace(/\.html$/, '');
+  var casesLink = document.querySelector('.nav-links a[data-nav="cases"]');
+  if (casesLink && !document.querySelector('.nav-links a[href*="restaurants"]')) {
+    var li = document.createElement('li');
+    li.innerHTML = '<a href="/restaurants">Restaurants</a>';
+    if (path === '/restaurants') li.firstChild.classList.add('active');
+    casesLink.parentNode.insertAdjacentElement('afterend', li);
+  }
+  var navRight = document.querySelector('.nav-right');
+  if (navRight && !navRight.querySelector('a[href*="/pl/"]')) {
+    var pl = document.createElement('a');
+    pl.href = '/pl/restauracje';
+    pl.className = 'nav-pl';
+    pl.setAttribute('hreflang', 'pl');
+    pl.setAttribute('lang', 'pl');
+    pl.innerHTML = 'PL<span class="nav-pl-full">: restauracje</span>';
+    pl.setAttribute('aria-label', 'Dla restauracji, strona po polsku');
+    navRight.insertBefore(pl, navRight.firstChild);
+  }
+  var menu = document.getElementById('mobileMenu');
+  if (menu && !menu.querySelector('a[href*="/pl/"]')) {
+    var m = document.createElement('a');
+    m.href = '/pl/restauracje';
+    m.setAttribute('hreflang', 'pl');
+    m.setAttribute('lang', 'pl');
+    m.textContent = 'Dla restauracji (po polsku)';
+    menu.insertBefore(m, menu.firstChild);
+  }
+}
+
 /* ── NAV ── */
 function initNav() {
   var nav = document.getElementById('mainNav');
@@ -318,8 +352,8 @@ function toggleBlog(id, btn) {
 
 /* ── COOKIE CONSENT ── */
 var COOKIE_TXT = {
-  en: { text: 'We use minimal cookies to make the site work and understand traffic. By continuing you agree to our ', link: 'Privacy Policy', accept: 'Accept', decline: 'Decline' },
-  pl: { text: 'Używamy minimalnej liczby plików cookie, aby strona działała i abyśmy wiedzieli, jak jest odwiedzana. Korzystając z niej dalej, akceptujesz dokument: ', link: 'Polityka prywatności (EN)', href: '/privacy', accept: 'Akceptuję', decline: 'Odrzucam' },
+  en: { text: 'We don\'t use analytics or advertising cookies. The booking calendar (Calendly) may set its own. Details: ', link: 'Privacy Policy', accept: 'OK' },
+  pl: { text: 'Nie używamy plików cookie do analityki ani reklam. Kalendarz rezerwacji (Calendly) może zapisywać własne. Szczegóły: ', link: 'Polityka prywatności (EN)', href: '/privacy', accept: 'OK' },
 };
 function initCookieConsent() {
   var choice;
@@ -332,13 +366,11 @@ function initCookieConsent() {
   bar.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:400;max-width:680px;margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:0 16px 44px rgba(20,28,40,0.18);padding:16px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-family:var(--sans);';
   bar.innerHTML = '<span style="flex:1;min-width:240px;font-size:13.5px;color:var(--text2);line-height:1.55;">' + t.text + '<a href="' + (t.href || 'privacy.html') + '" style="color:var(--accent);font-weight:600;text-decoration:none;">' + t.link + '</a>.</span>' +
     '<div style="display:flex;gap:8px;">' +
-    '<button id="ckDecline" style="background:var(--bg2);color:var(--text2);border:1px solid var(--border);border-radius:9px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">' + t.decline + '</button>' +
     '<button id="ckAccept" style="background:var(--accent);color:#fff;border:none;border-radius:9px;padding:9px 18px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">' + t.accept + '</button>' +
     '</div>';
   document.body.appendChild(bar);
   function close(val){ try { localStorage.setItem('cookie_consent', val); } catch(e) {} bar.style.display='none'; }
   document.getElementById('ckAccept').addEventListener('click', function(){ close('accepted'); });
-  document.getElementById('ckDecline').addEventListener('click', function(){ close('declined'); });
 }
 
 /* ── GUIDE / LEAD MAGNET ── */
@@ -371,6 +403,7 @@ function initIcons() {
 document.addEventListener('DOMContentLoaded', function() {
   initTheme();
   injectChrome();
+  injectRestaurantLinks();
   setLang(currentLang());
   initNav();
   initReveal();
