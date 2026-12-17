@@ -2,7 +2,7 @@
    NeolithAI Agency — Shared JS v3.0
 ══════════════════════════════════════════════ */
 
-/* ── TEXT (English only) ── */
+/* ── TEXT (English; Polish only on pages with <html lang="pl">) ── */
 var NAV_LABELS = {
   en: ['Services','Cases','About','Blog','Contact','Book a Call'],
 };
@@ -10,19 +10,19 @@ var NAV_KEYS = ['services','cases','about','blog','contact','book'];
 
 var CHAT_TXT = {
   en: { welcome: "Hi, I'm Neo — an AI assistant, not a human. I can answer questions about NeolithAI's services and automation in general. For anything specific to your business, I'll pass you to Yevhenii.", placeholder: "Ask me anything…", error: "Sorry, I'm having trouble connecting right now. Please email us at yevhenii.nohin@neolithai.agency" },
+  pl: { welcome: "Cześć, jestem Neo — asystent AI, nie człowiek. Odpowiem na pytania o usługi NeolithAI i o automatyzację. Sprawy dotyczące Twojej firmy przekażę Yevheniiowi.", placeholder: "Zadaj pytanie…", error: "Przepraszam, mam teraz problem z połączeniem. Napisz do nas: yevhenii.nohin@neolithai.agency", retry: "Przepraszam, nie udało się przetworzyć wiadomości. Spróbuj jeszcze raz." },
 };
 
-function currentLang() { return 'en'; }
+function currentLang() { return document.documentElement.lang === 'pl' ? 'pl' : 'en'; }
 
 function setLang(l) {
-  // Site is English-only; kept so nav labels and the chat placeholder are set consistently.
-  l = 'en';
+  // Nav labels are English; Polish pages have their own menu without data-nav.
   document.querySelectorAll('[data-nav]').forEach(function(link) {
     var idx = NAV_KEYS.indexOf(link.getAttribute('data-nav'));
     if (idx !== -1) link.textContent = NAV_LABELS.en[idx];
   });
   var input = document.getElementById('aiChatInput');
-  if (input) input.setAttribute('placeholder', CHAT_TXT.en.placeholder);
+  if (input) input.setAttribute('placeholder', CHAT_TXT[currentLang()].placeholder);
   try { localStorage.removeItem('lang'); } catch(e) {}
 }
 
@@ -233,7 +233,7 @@ async function sendMessage(text) {
     });
     var data = await response.json();
     removeTyping();
-    var reply = data.reply || "I'm sorry, I couldn't process that. Please try again.";
+    var reply = data.reply || CHAT_TXT[currentLang()].retry || "I'm sorry, I couldn't process that. Please try again.";
     chatHistory.push({ role: 'assistant', content: reply });
     persistChat();
     addMessage(reply, 'bot');
@@ -319,6 +319,7 @@ function toggleBlog(id, btn) {
 /* ── COOKIE CONSENT ── */
 var COOKIE_TXT = {
   en: { text: 'We use minimal cookies to make the site work and understand traffic. By continuing you agree to our ', link: 'Privacy Policy', accept: 'Accept', decline: 'Decline' },
+  pl: { text: 'Używamy minimalnej liczby plików cookie, aby strona działała i abyśmy wiedzieli, jak jest odwiedzana. Korzystając z niej dalej, akceptujesz dokument: ', link: 'Polityka prywatności (EN)', href: '/privacy', accept: 'Akceptuję', decline: 'Odrzucam' },
 };
 function initCookieConsent() {
   var choice;
@@ -329,7 +330,7 @@ function initCookieConsent() {
   var bar = document.createElement('div');
   bar.id = 'cookieBar';
   bar.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:400;max-width:680px;margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:0 16px 44px rgba(20,28,40,0.18);padding:16px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-family:var(--sans);';
-  bar.innerHTML = '<span style="flex:1;min-width:240px;font-size:13.5px;color:var(--text2);line-height:1.55;">' + t.text + '<a href="privacy.html" style="color:var(--accent);font-weight:600;text-decoration:none;">' + t.link + '</a>.</span>' +
+  bar.innerHTML = '<span style="flex:1;min-width:240px;font-size:13.5px;color:var(--text2);line-height:1.55;">' + t.text + '<a href="' + (t.href || 'privacy.html') + '" style="color:var(--accent);font-weight:600;text-decoration:none;">' + t.link + '</a>.</span>' +
     '<div style="display:flex;gap:8px;">' +
     '<button id="ckDecline" style="background:var(--bg2);color:var(--text2);border:1px solid var(--border);border-radius:9px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">' + t.decline + '</button>' +
     '<button id="ckAccept" style="background:var(--accent);color:#fff;border:none;border-radius:9px;padding:9px 18px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">' + t.accept + '</button>' +

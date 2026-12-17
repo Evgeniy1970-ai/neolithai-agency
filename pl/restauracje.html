@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Automatyzacja AI dla restauracji i kawiarni — NeolithAI</title>
+<meta name="description" content="Siedmiu agentów AI dla restauracji: rezerwacje, przypomnienia, opinie, magazyn, menu, zdjęcia i raport dzienny. Ty decydujesz. Bezpłatna rozmowa."/>
+<link rel="canonical" href="https://neolithai.agency/pl/restauracje"/>
+<link rel="alternate" hreflang="en" href="https://neolithai.agency/restaurants"/>
+<link rel="alternate" hreflang="pl" href="https://neolithai.agency/pl/restauracje"/>
+<link rel="alternate" hreflang="x-default" href="https://neolithai.agency/restaurants"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Automatyzacja AI dla restauracji i kawiarni — NeolithAI"/>
+<meta property="og:description" content="Siedmiu agentów AI przyjmuje prośby o rezerwację, przypomina gościom o wizycie, czyta opinie i pilnuje magazynu. Ty decydujesz."/>
+<meta property="og:url" content="https://neolithai.agency/pl/restauracje"/>
+<meta property="og:locale" content="pl_PL"/>
+<meta property="og:image" content="https://neolithai.agency/og-cover.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" type="image/x-icon" href="/favicon.ico"/>
+<link rel="manifest" href="/site.webmanifest"/>
+<meta name="theme-color" content="#2f5fe0"/>
+<link rel="stylesheet" href="/neolithai-shared.css"/>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Service",
+  "serviceType":"Automatyzacja AI dla restauracji i kawiarni",
+  "provider":{"@type":"ProfessionalService","@id":"https://neolithai.agency/#organization","name":"NeolithAI Agency","url":"https://neolithai.agency/"},
+  "areaServed":"PL",
+  "description":"Siedmiu agentów AI dla restauracji: opinie ze szkicami odpowiedzi, prośby o rezerwację i przypomnienia, menu na pogodę, stan magazynu, zdjęcia dań, raport dzienny i opcjonalny agent głosowy. Decyzje podejmuje właściciel."
+}
+</script>
+<link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css"/>
+<style>
+.calendly-inline-widget{min-width:320px;height:680px;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);background:var(--surface);}
+#start,#book,#agents{scroll-margin-top:80px;}
+/* niche hero */
+.lp-hero{
+  background:
+    radial-gradient(60% 90% at 88% 5%,var(--accent2-soft),transparent 60%),
+    radial-gradient(70% 100% at 0% 0%,var(--accent-soft),transparent 55%),
+    var(--bg);
+  border-bottom:1px solid var(--border);padding:5rem 2rem 4rem;
+}
+.lp-hero-grid{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center;}
+.lp-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:30px;padding:7px 15px;font-size:13px;font-weight:600;color:var(--text2);box-shadow:var(--shadow);margin-bottom:1.5rem;}
+.lp-eyebrow svg{width:15px;height:15px;color:var(--accent2);}
+.lp-hero h1{margin-bottom:1.1rem;}
+.lp-hero-sub{font-size:1.12rem;color:var(--text2);margin-bottom:1.5rem;max-width:520px;}
+.lp-trust-line{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;margin-top:1.75rem;font-size:13px;color:var(--text3);}
+.lp-trust-line span{display:flex;align-items:center;gap:7px;}
+.lp-trust-line svg{width:15px;height:15px;color:var(--accent2);}
+.lp-shot{border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow-lg);background:#0d1017;}
+.lp-shot-bar{display:flex;align-items:center;gap:7px;padding:9px 14px;background:#11151d;border-bottom:1px solid rgba(255,255,255,0.06);}
+.lp-shot-dot{width:10px;height:10px;border-radius:50%;}
+.lp-shot-cap{margin-left:10px;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,0.5);}
+.lp-shot img{display:block;width:100%;height:auto;}
+
+/* pains */
+.pain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;margin-top:2.5rem;}
+.pain{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;}
+.pain-ic{width:42px;height:42px;border-radius:11px;background:rgba(221,155,50,0.12);color:var(--signal);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.pain-ic svg{width:21px;height:21px;}
+.pain h3{margin-bottom:5px;}
+.pain p{font-size:14px;}
+
+/* agents */
+.agent-list{display:flex;flex-direction:column;gap:1rem;margin-top:1rem;}
+.agent{display:grid;grid-template-columns:auto 1fr auto;gap:1.5rem;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem 1.75rem;transition:border-color .2s,transform .25s;}
+.agent:hover{border-color:var(--accent2);transform:translateX(4px);}
+.agent-num{font-family:var(--display);font-weight:700;font-size:1.4rem;color:var(--accent);width:48px;height:48px;border-radius:12px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.agent-body h3{margin-bottom:4px;display:flex;align-items:center;gap:9px;}
+.agent-body h3 svg{width:18px;height:18px;color:var(--accent2);}
+.agent-body p{font-size:14px;line-height:1.6;}
+.agent-tag{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--accent2);background:var(--accent2-soft);border-radius:30px;padding:5px 12px;white-space:nowrap;}
+
+/* outcomes band */
+.outcomes{background:#0d1017;}
+.outcomes .container{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;}
+.oc{text-align:center;}
+.oc-num{font-family:var(--display);font-weight:700;font-size:2.6rem;color:#fff;letter-spacing:-1px;line-height:1;}
+.oc-num .u{color:#3fd2ab;}
+.oc-label{font-size:13.5px;color:rgba(255,255,255,0.6);margin-top:8px;}
+
+/* steps */
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1rem;}
+.step3{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;}
+.step3-n{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent2);letter-spacing:1px;margin-bottom:12px;}
+.step3 h3{margin-bottom:6px;}
+.step3 p{font-size:14px;}
+
+/* cta */
+.lp-cta{background:linear-gradient(135deg,#141c28,#22335a);border-radius:var(--radius-lg);padding:3.5rem;text-align:center;}
+.lp-cta h2{color:#fff;margin-bottom:1rem;}
+.lp-cta p{color:rgba(255,255,255,0.75);max-width:540px;margin:0 auto 2rem;}
+
+@media(max-width:900px){
+  .lp-hero-grid{grid-template-columns:1fr;}
+  .pain-grid{grid-template-columns:1fr;}
+  .agent{grid-template-columns:auto 1fr;}
+  .agent-tag{grid-column:2;justify-self:start;}
+  .outcomes .container{grid-template-columns:repeat(2,1fr);gap:2.5rem 1rem;}
+  .steps3{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-inner">
+    <a class="logo-wrap" href="/index.html">
+      <svg width="36" height="36" viewBox="0 0 38 38" fill="none"><rect x="0" y="2" width="34" height="9" rx="2.5" fill="#2f5fe0"/><rect x="3" y="14" width="28" height="9" rx="2.5" fill="#2f5fe0" opacity="0.68"/><rect x="7" y="26" width="20" height="9" rx="2.5" fill="#0e9e7a"/><circle cx="37" cy="5" r="4" fill="#0e9e7a"/><circle cx="37" cy="5" r="2" fill="white"/></svg>
+      <div class="logo-text"><span class="logo-name">Neolith<span class="ai">AI</span></span><span class="logo-sub">Agency</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#agents">Agenci</a></li>
+      <li><a href="#start">Jak zaczynamy</a></li>
+      <li><a href="/cases.html" hreflang="en">Portfolio (EN)</a></li>
+      <li><a href="#book" class="nav-cta">Umów rozmowę</a></li>
+    </ul>
+    <div class="nav-right">
+
+      <a href="/restaurants.html" hreflang="en" lang="en" style="font-size:13px;font-weight:600;color:var(--text2);text-decoration:none;border:1px solid var(--border);border-radius:9px;padding:7px 11px;" aria-label="English version">EN</a>
+      <button class="burger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#agents" onclick="toggleMenu()">Agenci</a>
+  <a href="#start" onclick="toggleMenu()">Jak zaczynamy</a>
+  <a href="/cases.html" hreflang="en" onclick="toggleMenu()">Portfolio (EN)</a>
+  <a href="/restaurants.html" hreflang="en" lang="en" onclick="toggleMenu()">English version</a>
+  <div class="mobile-cta-wrap"><a href="#book" class="btn-primary" style="display:block;text-align:center;" onclick="toggleMenu()">Umów bezpłatną rozmowę</a></div>
+</div>
+
+<!-- HERO -->
+<section class="lp-hero">
+  <div class="lp-hero-grid">
+    <div class="reveal">
+      <span class="lp-eyebrow"><i data-lucide="utensils-crossed"></i>Dla restauracji i kawiarni</span>
+      <h1>Twoja kuchnia gotuje.<br/><span class="accent">Papierkową robotą zajmie się AI.</span></h1>
+      <p class="lp-hero-sub">Siedmiu agentów przygotowuje, Ty decydujesz. Przyjmują prośby o rezerwację, przypominają gościom o wizycie, piszą szkice odpowiedzi na opinie, pilnują stanu magazynu i raz dziennie wysyłają Ci jeden czytelny raport. Możesz wziąć wszystkich albo tylko tych, których potrzebujesz.</p>
+      <div class="btn-group">
+        <a href="#book" class="btn-primary">Umów bezpłatną rozmowę (30&nbsp;min) <i data-lucide="arrow-right" class="ic-sm"></i></a>
+        <a href="#agents" class="btn-outline">Zobacz 7 agentów</a>
+      </div>
+      <div class="lp-trust-line">
+        <span><i data-lucide="badge-check"></i>n8n Verified Creator</span>
+        <span><i data-lucide="circle-check"></i>Działa na Twoich kontach</span>
+        <span><i data-lucide="map-pin"></i>Kraków i online</span>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="lp-shot">
+        <div class="lp-shot-bar"><span class="lp-shot-dot" style="background:#ff5f57"></span><span class="lp-shot-dot" style="background:#febc2e"></span><span class="lp-shot-dot" style="background:#28c840"></span><span class="lp-shot-cap">Panel właściciela · restauracja demo, fikcyjne dane</span></div>
+        <img src="/images/case-restaurant.jpg" alt="Panel właściciela Restaurant AI Suite, ekran dnia: rezerwacje, najbardziej obłożony dzień, opinie, produkty do zamówienia i sprawy wymagające uwagi. Dane są fikcyjne."/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAINS -->
+<section>
+  <div class="container">
+    <span class="section-label reveal">Brzmi znajomo?</span>
+    <h2 class="reveal" style="max-width:640px;">Praca, która po cichu zjada Twoje wieczory i marżę</h2>
+    <div class="pain-grid">
+      <div class="pain reveal reveal-delay-1">
+        <span class="pain-ic"><i data-lucide="star-off"></i></span>
+        <div><h3>Zła opinia od kilku dni wisi bez odpowiedzi</h3><p>Zanim ją zauważysz, szkoda już się stała, a opinię czytają kolejni goście.</p></div>
+      </div>
+      <div class="pain reveal reveal-delay-2">
+        <span class="pain-ic"><i data-lucide="calendar-x"></i></span>
+        <div><h3>Goście rezerwują i nie przychodzą</h3><p>Rezerwacje spływają telefonicznie i w wiadomościach, a dzień wcześniej nikt gościom o nich nie przypomina.</p></div>
+      </div>
+      <div class="pain reveal reveal-delay-3">
+        <span class="pain-ic"><i data-lucide="package-x"></i></span>
+        <div><h3>Za późno widzisz, że czegoś brakuje</h3><p>Stan magazynu ktoś ma w głowie, aż w środku serwisu danie wypada z karty.</p></div>
+      </div>
+      <div class="pain reveal reveal-delay-4">
+        <span class="pain-ic"><i data-lucide="image-off"></i></span>
+        <div><h3>Media społecznościowe milkną na całe tygodnie</h3><p>Jedzenie świetne, tylko nie ma kiedy zrobić zdjęcia i napisać posta.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENTS -->
+<section id="agents" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <span class="section-label reveal">Rozwiązanie</span>
+    <h2 class="reveal" style="margin-bottom:.6rem;">Siedmiu agentów. Decyzje należą do Ciebie.</h2>
+    <p class="reveal" style="max-width:560px;margin-bottom:2.5rem;">Weź cały zestaw albo zacznij od agenta, który rozwiąże Twój największy problem. Agenci 1, 2, 6 i 7 mogą działać przez sam Telegram. Agenci 3, 4 i 5 potrzebują też panelu w przeglądarce.<br/><br/><strong style="color:var(--text);">Bot, raporty i panel są dziś po angielsku. Polską wersję przygotujemy w ramach wdrożenia.</strong></p>
+    <div class="agent-list">
+      <div class="agent reveal reveal-delay-1">
+        <span class="agent-num">1</span>
+        <div class="agent-body">
+          <h3><i data-lucide="message-square-heart"></i>Opinie gości</h3>
+          <p>Raz dziennie lub na żądanie czyta nowe opinie z Google, TripAdvisor i Yelp, ocenia ich ton i pisze szkic odpowiedzi w języku gościa. Złe opinie trafiają na Twój Telegram razem ze szkicem. Odpowiedź publikujesz Ty.</p>
+        </div>
+        <span class="agent-tag">Szkice odpowiedzi</span>
+      </div>
+      <div class="agent reveal reveal-delay-2">
+        <span class="agent-num">2</span>
+        <div class="agent-body">
+          <h3><i data-lucide="bell-ring"></i>Rezerwacje i przypomnienia</h3>
+          <p>Przyjmuje prośby o stolik w Telegramie, sprawdza godziny otwarcia i wolne miejsca. Ty potwierdzasz jednym przyciskiem, a gość dzień wcześniej dostaje przypomnienie. Liczy tylko rezerwacje przyjęte przez ten system.</p>
+        </div>
+        <span class="agent-tag">Prośby o stolik</span>
+      </div>
+      <div class="agent reveal reveal-delay-3">
+        <span class="agent-num">3</span>
+        <div class="agent-body">
+          <h3><i data-lucide="cloud-sun"></i>Menu na pogodę</h3>
+          <p>Wybiera z Twojej karty dania pasujące do dzisiejszej pogody i podpowiada obsłudze, jak polecić je gościom.</p>
+        </div>
+        <span class="agent-tag">Dania na dziś</span>
+      </div>
+      <div class="agent reveal reveal-delay-4">
+        <span class="agent-num">4</span>
+        <div class="agent-body">
+          <h3><i data-lucide="boxes"></i>Magazyn</h3>
+          <p>Szacuje stan na podstawie ostatniego spisu i dziennego zużycia, podpowiada, co i ile zamówić. Zamówienie składasz Ty.</p>
+        </div>
+        <span class="agent-tag">Lista zakupów</span>
+      </div>
+      <div class="agent reveal reveal-delay-5">
+        <span class="agent-num">5</span>
+        <div class="agent-body">
+          <h3><i data-lucide="camera"></i>Studio zdjęć</h3>
+          <p>Poprawia prawdziwe zdjęcie dania zrobione telefonem, pisze szkic opisu do karty, tekst alternatywny i podpis na Instagram. Nic nie trafi do karty bez Twojej zgody.</p>
+        </div>
+        <span class="agent-tag">Lepsze zdjęcia</span>
+      </div>
+      <div class="agent reveal reveal-delay-5">
+        <span class="agent-num">6</span>
+        <div class="agent-body">
+          <h3><i data-lucide="clipboard-list"></i>Raport dzienny</h3>
+          <p>Jedna wiadomość dziennie w Telegramie: rezerwacje, opinie, sprawy wymagające uwagi i informacja, który agent nie zadziałał.</p>
+        </div>
+        <span class="agent-tag">Codzienny raport</span>
+      </div>
+      <div class="agent reveal reveal-delay-5">
+        <span class="agent-num">7</span>
+        <div class="agent-body">
+          <h3><i data-lucide="phone-call"></i>Agent głosowy (opcja)</h3>
+          <p>Zamienia rozmowę telefoniczną odebraną przez usługę Vapi w prośbę o rezerwację, którą Ty potwierdzasz. Na razie sprawdzony tylko na symulowanych rozmowach.</p>
+        </div>
+        <span class="agent-tag">Prośby z telefonu</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<div class="outcomes">
+  <div class="container" style="padding-top:3.5rem;padding-bottom:3.5rem;">
+    <div class="oc reveal"><div class="oc-num">7</div><div class="oc-label">agentów AI: wszyscy albo tylko wybrani</div></div>
+    <div class="oc reveal reveal-delay-1"><div class="oc-num">24<span class="u">/7</span></div><div class="oc-label">prośby o rezerwację przyjmowane w Telegramie</div></div>
+    <div class="oc reveal reveal-delay-2"><div class="oc-num">0</div><div class="oc-label">rezerwacji, odpowiedzi i zamówień zatwierdzonych bez Ciebie</div></div>
+    <div class="oc reveal reveal-delay-3"><div class="oc-num">1</div><div class="oc-label">panel na komputer i telefon</div></div>
+  </div>
+</div>
+
+<!-- BEYOND THE SUITE -->
+<section style="background:var(--bg2);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <span class="section-label reveal">Nie tylko agenci</span>
+    <h2 class="reveal" style="max-width:680px;margin-bottom:.6rem;">Potrzebujesz czegoś więcej niż siedmiu agentów?</h2>
+    <p class="reveal" style="max-width:560px;margin-bottom:1rem;">Możemy dołączyć nasze inne systemy albo zbudować coś pod Twoje zadanie.</p>
+    <div class="steps3">
+      <div class="step3 reveal reveal-delay-1"><div class="step3-n"><i data-lucide="receipt-text" style="width:22px;height:22px;"></i></div><h3>Kontrola faktur od dostawców</h3><p>Porównuje faktury z uzgodnionymi cenami, pokazuje znalezione różnice i podejrzane duplikaty. Decyzję podejmujesz Ty. Działa na plikach PDF i skanach, wersja dla faktur XML z KSeF jest w przygotowaniu. W naszym teście na syntetycznych fakturach system wykrył 94 z 98 celowo wprowadzonych błędów.</p></div>
+      <div class="step3 reveal reveal-delay-2"><div class="step3-n"><i data-lucide="folder-search" style="width:22px;height:22px;"></i></div><h3>Kontrola dokumentów pracowników</h3><p>Czyta dokumenty w teczkach pracowników na Google Drive i pokazuje, czego brakuje, co straciło ważność, a co trafiło do teczki innej osoby. Listę wymaganych dokumentów ustalasz Ty. W naszym teście na syntetycznych teczkach system wykrył 219 z 220 celowo wprowadzonych problemów.</p></div>
+      <div class="step3 reveal reveal-delay-3"><div class="step3-n"><i data-lucide="blocks" style="width:22px;height:22px;"></i></div><h3>Twoje zadanie</h3><p>Chcesz wykorzystać dane z kasy (POS) lub innego systemu, który już masz? Napisz, czego potrzebujesz, a uczciwie powiemy, czy da się to zrobić.</p></div>
+    </div>
+    <p class="reveal" style="margin-top:1.5rem;"><a href="/cases.html" style="color:var(--accent);font-weight:600;text-decoration:none;">Zobacz te systemy w naszym portfolio (po angielsku) →</a></p>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="start">
+  <div class="container">
+    <span class="section-label reveal">Jak zaczynamy</span>
+    <h2 class="reveal" style="margin-bottom:.6rem;">Zacznij od jednego agenta. Kolejnych dodasz, gdy będą potrzebni</h2>
+    <p class="reveal" style="max-width:540px;margin-bottom:1rem;">Wszystko działa na Twoich kontach. Konfigurujemy to razem z Tobą.</p>
+    <div class="steps3">
+      <div class="step3 reveal reveal-delay-1"><div class="step3-n">KROK 1</div><h3>Bezpłatna rozmowa, 30 minut</h3><p>Rozmawiamy o Twoim największym problemie (opinie, goście, którzy nie przychodzą, magazyn czy media społecznościowe) i uczciwie mówimy, od którego agenta zacząć.</p></div>
+      <div class="step3 reveal reveal-delay-2"><div class="step3-n">KROK 2</div><h3>Instalujemy i łączymy</h3><p>Instalujemy wybranych agentów, podłączamy Twoje konta, przygotowujemy polską wersję i dopasowujemy ustawienia do Twojej restauracji. Ty testujesz, my poprawiamy.</p></div>
+      <div class="step3 reveal reveal-delay-3"><div class="step3-n">KROK 3</div><h3>System przygotowuje, Ty decydujesz</h3><p>Agenci pracują w tle. Ty potwierdzasz rezerwacje, publikujesz odpowiedzi i składasz zamówienia.</p></div>
+    </div>
+    <p class="reveal" style="max-width:640px;margin-top:1.5rem;"><strong style="color:var(--text);">Wdrożenie od 400 €, polska wersja w cenie.</strong> Dokładna cena zależy od wybranych agentów. Za n8n, OpenAI i inne usługi płacisz bezpośrednio ich dostawcom.</p>
+  </div>
+</section>
+
+<!-- CTA + BOOKING -->
+<section id="book">
+  <div class="container">
+    <div class="lp-cta reveal">
+      <h2>Zobacz, jak to zadziała w Twojej restauracji</h2>
+      <p style="margin-bottom:0;">Umów bezpłatną 30-minutową rozmowę, online lub w Krakowie. Rozmawiamy po polsku. Pokażemy panel na danych demo i powiemy, który agent pomoże Ci najbardziej. Bez nacisku.</p>
+    </div>
+    <div class="reveal" style="margin-top:1.5rem;">
+          <div class="calendly-inline-widget" id="calendlyEmbed"></div>
+          <script>
+          /* Set the Calendly URL before widget.js loads, so Calendly builds the calendar once by itself */
+          (function(){
+            var t; try { t = localStorage.getItem('theme'); } catch(e) {}
+            if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+            window.__calendlyUrl = function(theme){
+              return 'https://calendly.com/neolith2018ai/30min?hide_gdpr_banner=1'
+                + (theme === 'dark' ? '&background_color=161d2b&text_color=eef1f6&primary_color=5d86ff'
+                                    : '&background_color=ffffff&text_color=141c28&primary_color=2f5fe0');
+            };
+            window.__calendlyTheme = (t === 'dark') ? 'dark' : 'light';
+            document.getElementById('calendlyEmbed').setAttribute('data-url', window.__calendlyUrl(window.__calendlyTheme));
+          })();
+          </script>
+      <p style="text-align:center;margin-top:.85rem;font-size:14px;"><a href="https://calendly.com/neolith2018ai/30min" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;font-weight:600;">Kalendarz się nie ładuje? Otwórz stronę rezerwacji →</a><br/>Wolisz napisać? <a href="mailto:yevhenii.nohin@neolithai.agency" style="color:var(--accent);text-decoration:none;font-weight:600;">yevhenii.nohin@neolithai.agency</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <span class="footer-copy">© 2026 NeolithAI Agency. Wszelkie prawa zastrzeżone. · <a href="/privacy.html" style="color:rgba(255,255,255,0.5);text-decoration:none;">Polityka prywatności (EN)</a> · <a href="/privacy.html#ai-notice" style="color:rgba(255,255,255,0.5);text-decoration:none;">Informacja o AI (EN)</a></span>
+      <div class="footer-social">
+        <a href="https://www.linkedin.com/in/yevhenii-n-06b403347/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a href="https://github.com/Evgeniy1970-ai" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
+        <a href="https://www.upwork.com/freelancers/~013cd102dcb30a209f" target="_blank" rel="noopener" aria-label="Upwork"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.546-1.405 0-2.543-1.14-2.543-2.546V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- AI CHAT WIDGET -->
+<button class="ai-widget-btn" onclick="toggleChat()" aria-label="Porozmawiaj z Neo"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="ai-widget-pulse"></span></button>
+<div class="ai-chat-panel" id="aiChatPanel">
+  <div class="ai-chat-header"><div class="ai-chat-avatar"><i data-lucide="bot" class="ic-sm"></i></div><div class="ai-chat-header-info"><div class="ai-chat-name">Neo · asystent NeolithAI</div><div class="ai-chat-disclosure"><span class="active">Asystent AI</span></div><div class="ai-chat-status"><span class="active">Online · odpowiada od razu</span></div></div><button class="ai-chat-close" onclick="closeChat()">✕</button></div>
+  <div class="ai-chat-messages" id="aiChatMessages"></div>
+  <div class="ai-chat-suggestions" id="aiSuggestions">
+    <button class="ai-suggestion" onclick="sendSuggestion('Jak Restaurant AI Suite działałby w mojej restauracji?')">Jak to działa</button>
+    <button class="ai-suggestion" onclick="sendSuggestion('Ile kosztuje Restaurant AI Suite?')">Cena</button>
+    <button class="ai-suggestion" onclick="sendSuggestion('Chcę umówić bezpłatną rozmowę')">Umów rozmowę</button>
+  </div>
+  <div class="ai-chat-input-row">
+    <textarea class="ai-chat-input" id="aiChatInput" rows="1" placeholder="Zadaj pytanie…" onkeydown="handleChatKey(event)"></textarea>
+    <button class="ai-chat-send" onclick="var i=document.getElementById('aiChatInput');sendMessage(i.value.trim())"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+  </div>
+</div>
+<form name="chat-booking" netlify style="display:none"><input name="conversation"/></form>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<script src="/neolithai-shared.js"></script>
+<script>
+/* Calendly: widget.js builds the calendar once from data-url.
+   This script only (1) rebuilds it when the user switches the theme and
+   (2) retries once if the calendar still hasn't appeared a few seconds after page load. */
+(function(){
+  var el = document.getElementById('calendlyEmbed');
+  if (!el) return;
+  var lastTheme = window.__calendlyTheme || 'light';
+  var rebuildTimer = null;
+  function currentTheme(){
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+  function hasCalendar(){ return !!el.querySelector('iframe'); }
+  function build(theme){
+    if (!window.Calendly) return;
+    lastTheme = theme;
+    el.innerHTML = '';
+    Calendly.initInlineWidget({ url: window.__calendlyUrl(theme), parentElement: el });
+  }
+  // Safety net: if nothing has appeared 4 s after full page load, build it once.
+  function watchdog(){
+    setTimeout(function(){ if (!hasCalendar()) build(currentTheme()); }, 4000);
+  }
+  if (document.readyState === 'complete') watchdog();
+  else window.addEventListener('load', watchdog);
+  // Rebuild ONLY when the theme actually changes (debounced).
+  var obs = new MutationObserver(function(){
+    var t = currentTheme();
+    if (t === lastTheme) return;
+    clearTimeout(rebuildTimer);
+    rebuildTimer = setTimeout(function(){ build(t); }, 250);
+  });
+  obs.observe(document.documentElement, { attributes:true, attributeFilter:['data-theme'] });
+})();
+</script>
+</body>
+</html>
