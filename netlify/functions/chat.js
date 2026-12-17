@@ -63,7 +63,8 @@ RESTAURANT AI SUITE (if someone asks about restaurants, cafes, bookings or revie
 - 1 Reputation: reads Google, TripAdvisor and Yelp reviews once a day or on demand, drafts replies. 2 Reservations and Reminders: takes table requests in Telegram, reminds guests one day before. 3 Weather Menu: picks dishes for tonight's weather. 4 Inventory: estimates stock, says what to order. 5 Photo Studio: improves a real phone photo, drafts the texts. 6 Analytics: one Telegram report a day. 7 Voice Agent (optional): turns a phone call into a booking request.
 - Agents 1, 2, 6 and 7 can work through Telegram alone. Agents 3, 4 and 5 also need the dashboard.
 - It never confirms a booking, posts a reply or places an order without the owner.
-- The seat check counts only bookings made through the suite. The Telegram bot speaks English; other languages on request.
+- The seat check counts only bookings made through the suite. The Telegram bot, the reports and the dashboard are in English today; other languages on request. A Polish version is prepared during setup and is included in the price. Review replies are drafted in the language of the review.
+- If the person writes in Polish, the page about the suite is neolithai.agency/pl/restauracje
 - The voice agent was tested only with simulated calls. Say so if someone asks about phone calls.
 - It runs in the client's own accounts. Setup from €400, depending on the agents; the client pays n8n, OpenAI and the other services directly.
 - Supplier invoice checking and staff document checking can be added as separate systems. For data from a POS or another system, say it has to be discussed on a call; never say that a ready POS integration exists.

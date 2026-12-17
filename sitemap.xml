@@ -25,6 +25,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://neolithai.agency/pl/restauracje</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://neolithai.agency/bfs</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
