@@ -52,7 +52,7 @@ This is the source code for the **NeolithAI Agency website** — a fully static,
 | Osprey Document Bench | Operations / Document compliance | 219/220 planted problems found | Python · PostgreSQL · OpenAI API · n8n · Supabase · FastAPI | [GitHub](https://github.com/Evgeniy1970-ai/osprey-document-bench) |
 | Kestrel Invoice Bench | Finance / Accounts payable | 94/98 planted errors found | Python · PostgreSQL · OpenAI API · n8n · Supabase · FastAPI | [GitHub](https://github.com/Evgeniy1970-ai/kestrel-invoice-bench) |
 | AI Content Master | Content / Social media | 9 content units per prompt | n8n · GPT-4o · DALL-E 3 · Telegram | [GitHub](https://github.com/Evgeniy1970-ai/ai-content-scout) |
-| Restaurant AI Suite | Restaurant / HoReCa | 5 AI agents in one system | n8n · GPT-4o · DALL-E 3 · Supabase | [GitHub](https://github.com/Evgeniy1970-ai/restaurant-ai-suite) |
+| Restaurant AI Suite | Restaurant / HoReCa | 7 AI agents and an owner dashboard | n8n · OpenAI · Supabase · Telegram | [GitHub](https://github.com/Evgeniy1970-ai/restaurant-ai-suite) |
 | CV Parsing & Structuring | HR / Recruiting | Intake → parsing → ATS handoff | n8n · GPT-4o · Google Sheets · Telegram | [GitHub](https://github.com/Evgeniy1970-ai/CV-Screening-Agent) |
 | BFS Suite — Big For Small | Customer support / RAG | 3 RAG agents, 1 platform | n8n · Claude API · Supabase · pgvector | [GitHub](https://github.com/Evgeniy1970-ai/bfs-suite) |
 | AI Lead Generation Agent | B2B sales / Lead gen | Autonomous outreach pipeline | n8n · GPT-4o · Google Maps API · Gmail | [GitHub](https://github.com/Evgeniy1970-ai/AI-Lead-Gen-Production-Full-Workflow_production) |
